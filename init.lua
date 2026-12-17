@@ -55,7 +55,10 @@ vim.o.completeopt = "menu,menuone,noselect,fuzzy,popup"
 vim.o.pumheight = 10
 
 -- [[ Basic keymaps ]]
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<Esc>", function()
+  vim.cmd('nohlsearch')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'Clear search highlight and multicursors' })
 
 -- Diagnostics (0.11+ uses vim.diagnostic.jump, not the old goto_prev/goto_next)
 vim.keymap.set("n", "[d", function()
@@ -69,18 +72,18 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
--- interferes with multi-cursor
--- vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
--- vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
--- vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
--- vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+-- interferes with multi-cursor, but use <ESC> to clear multi-cursor
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 -- [[ Basic autocommands ]]
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
-  group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Highlight when yanking and pasting text",
+  group = vim.api.nvim_create_augroup("highlight-yank-put", { clear = true }),
   callback = function()
-    vim.hl.on_yank() -- 0.12: vim.hl replaces the deprecated vim.highlight
+    vim.hl.hl_op()
   end,
 })
 
@@ -120,6 +123,13 @@ vim.pack.add({
   "https://github.com/catppuccin/nvim",
   "https://github.com/folke/tokyonight.nvim",
 
+  "https://github.com/vimichael/my-nvim-config", -- colors/custom.vim
+  "https://github.com/RRethy/base16-nvim",
+  "https://github.com/vague-theme/vague.nvim",
+  "https://github.com/jnurmine/Zenburn",
+  "https://github.com/zenbones-theme/zenbones.nvim",
+  "https://github.com/blazkowolf/gruber-darker.nvim",
+
   -- Fuzzy finder
   "https://github.com/nvim-telescope/telescope.nvim",
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
@@ -155,7 +165,8 @@ vim.pack.add({
 
 -- Colorscheme
 require("catppuccin").setup({ flavour = "mocha" })
-vim.cmd.colorscheme("catppuccin")
+-- vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("vague")
 
 -- mini.nvim modules
 require("mini.ai").setup({ n_lines = 500 })

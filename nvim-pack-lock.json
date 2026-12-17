@@ -1,5 +1,13 @@
 {
   "plugins": {
+    "Zenburn": {
+      "rev": "9d7988abf0d2654f837fcd288145afd5f316b70c",
+      "src": "https://github.com/jnurmine/Zenburn"
+    },
+    "base16-nvim": {
+      "rev": "9c56a279357d39b8d2f07089d925ee9914572ba5",
+      "src": "https://github.com/RRethy/base16-nvim"
+    },
     "conform.nvim": {
       "rev": "619363c30309d29ffa631e67c8183f2a72caa373",
       "src": "https://github.com/stevearc/conform.nvim"
@@ -8,6 +16,10 @@
       "rev": "2038c666bd9d8a0b7349a0b6ee00dc83104b9ecf",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "gruber-darker.nvim": {
+      "rev": "0514d905174b5c17cbb016fa23fbf95adf777015",
+      "src": "https://github.com/blazkowolf/gruber-darker.nvim"
+    },
     "lazydev.nvim": {
       "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
       "src": "https://github.com/folke/lazydev.nvim"
@@ -15,6 +27,10 @@
     "mini.nvim": {
       "rev": "1599a473aa6f5290a5d740b1144846e6f0c3963d",
       "src": "https://github.com/echasnovski/mini.nvim"
+    },
+    "my-nvim-config": {
+      "rev": "d92ce7f747637b732142778bdaa43abf4c25f971",
+      "src": "https://github.com/vimichael/my-nvim-config"
     },
     "nvim": {
       "rev": "e068ab5f8261f23f6f71ffd8791ae40315b77b9c",
@@ -69,9 +85,17 @@
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
+    "vague.nvim": {
+      "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
+      "src": "https://github.com/vague-theme/vague.nvim"
+    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
+    },
+    "zenbones.nvim": {
+      "rev": "8304d8df9b823ff11e103afa62f38c39f534abe6",
+      "src": "https://github.com/zenbones-theme/zenbones.nvim"
     }
   }
 }
