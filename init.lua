@@ -93,30 +93,23 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- [[ Basic keymaps ]]
--- Same namespace name Neovim 0.13 uses for multicursors; harmless on 0.12.
-local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
-vim.keymap.set("n", "<Esc>", function()
-  vim.cmd('nohlsearch')
-  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-end, { desc = 'Clear search highlight and multicursors' })
-
--- Diagnostics (0.11+ uses vim.diagnostic.jump, not the old goto_prev/goto_next)
-vim.keymap.set("n", "[d", function()
-  vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "Go to previous [D]iagnostic" })
-vim.keymap.set("n", "]d", function()
-  vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Go to next [D]iagnostic" })
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
--- interferes with multi-cursor, but use <ESC> to clear multi-cursor
-vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
-vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
-vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
-vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+vim.keymap.set("n", "<M-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
+vim.keymap.set("n", "<M-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
+vim.keymap.set("n", "<M-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
+vim.keymap.set("n", "<M-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+vim.keymap.set("t", "<M-h>", "<C-\\><C-n><C-w><C-h>", { desc = "Move focus to the left window" })
+vim.keymap.set("t", "<M-l>", "<C-\\><C-n><C-w><C-l>", { desc = "Move focus to the right window" })
+vim.keymap.set("t", "<M-j>", "<C-\\><C-n><C-w><C-j>", { desc = "Move focus to the lower window" })
+vim.keymap.set("t", "<M-k>", "<C-\\><C-n><C-w><C-k>", { desc = "Move focus to the upper window" })
+
+vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+
+vim.keymap.set("i", { "jk", "kj" }, "<Esc>", { desc = "Leave insert mode" })
 
 -- [[ Basic autocommands ]]
 -- 0.13 adds TextPutPost and vim.hl.hl_op(); 0.12 only highlights yanks.
@@ -128,10 +121,40 @@ vim.api.nvim_create_autocmd(has_put and { "TextYankPost", "TextPutPost" } or "Te
     if vim.hl.hl_op then
       vim.hl.hl_op()
     else
-      vim.hl.hl_op()
+      ---@diagnostic disable-next-line: deprecated
+      vim.hl.on_yank() -- for 0.12
     end
   end,
 })
+
+-- [[ Terminal ]]
+
+vim.api.nvim_create_autocmd("TermOpen", {
+  group = vim.api.nvim_create_augroup("terminal-insert", { clear = true }),
+  callback = function()
+    vim.cmd.startinsert()
+  end,
+})
+local term = { buf = nil, win = nil }
+
+local function toggle_terminal()
+  if term.win and vim.api.nvim_win_is_valid(term.win) then
+    vim.api.nvim_win_hide(term.win)
+    term.win = nil
+    return
+  end
+  vim.cmd("botright 12split")
+  term.win = vim.api.nvim_get_current_win()
+  if term.buf and vim.api.nvim_buf_is_valid(term.buf) then
+    vim.api.nvim_win_set_buf(term.win, term.buf) -- reuse the running shell
+    vim.cmd.startinsert()
+  else
+    vim.cmd.terminal()
+    term.buf = vim.api.nvim_get_current_buf()
+  end
+end
+
+vim.keymap.set({ "n", "t" }, "<M-t>", toggle_terminal, { desc = "Toggle terminal" })
 
 -- [[ Optional: your ported personal modules ]]
 -- If you bring keymaps/options/autocommands over from your old repo, drop them
@@ -162,23 +185,26 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
+-- Colorscheme
+vim.pack.add({
+  { src = "https://github.com/catppuccin/nvim", name = 'catppuccin' },
+  "https://github.com/folke/tokyonight.nvim",
+  "https://github.com/vague-theme/vague.nvim",
+  "https://github.com/jnurmine/Zenburn",
+  "https://github.com/blazkowolf/gruber-darker.nvim",
+})
+require("catppuccin").setup({ flavour = "mocha" })
+vim.cmd.colorscheme("vague")
+vim.api.nvim_set_hl(0, "MatchParen", { bold = true, underline = true, fg = "#ff9e64" })
+
 -- [[ Install plugins ]]
+
 -- vim.pack.add loads plugins immediately and is NOT a lazy loader. List any
 -- dependency (e.g. plenary) BEFORE the plugin that needs it.
 vim.pack.add({
   -- Library deps
   "https://github.com/nvim-lua/plenary.nvim",
 
-  -- Colorscheme
-  "https://github.com/catppuccin/nvim",
-  "https://github.com/folke/tokyonight.nvim",
-
-  "https://github.com/vimichael/my-nvim-config", -- colors/custom.vim
-  "https://github.com/RRethy/base16-nvim",
-  "https://github.com/vague-theme/vague.nvim",
-  "https://github.com/jnurmine/Zenburn",
-  "https://github.com/zenbones-theme/zenbones.nvim",
-  "https://github.com/blazkowolf/gruber-darker.nvim",
 
   -- Fuzzy finder
   "https://github.com/nvim-telescope/telescope.nvim",
@@ -213,10 +239,6 @@ vim.pack.add({
 -- Plugin configuration
 -- ===========================================================================
 
--- Colorscheme
-require("catppuccin").setup({ flavour = "mocha" })
--- vim.cmd.colorscheme("catppuccin")
-vim.cmd.colorscheme("vague")
 
 -- mini.nvim modules
 require("mini.ai").setup({ n_lines = 500 })
@@ -294,6 +316,26 @@ vim.keymap.set("n", "<leader>sn", function()
 end, { desc = "[S]earch [N]eovim files" })
 
 -- Treesitter
+-- first a treesitter fix
+do
+  local query = vim.treesitter.query
+  local add_directive, add_predicate = query.add_directive, query.add_predicate
+  local function adapt(add)
+    return function(name, handler)
+      add(name, function(match, ...)
+        local single = {}
+        for id, nodes in pairs(match) do
+          single[id] = type(nodes) == "table" and nodes[#nodes] or nodes
+        end
+        return handler(single, ...)
+      end, { force = true })
+    end
+  end
+  query.add_directive, query.add_predicate = adapt(add_directive), adapt(add_predicate)
+  require("nvim-treesitter.query_predicates")
+  query.add_directive, query.add_predicate = add_directive, add_predicate
+end
+
 require("nvim-treesitter.configs").setup({
   -- NOTE: no 'org' here — orgmode ships and compiles its own parser via
   -- :Org install_treesitter_grammar. Adding it here pulls a conflicting one.
