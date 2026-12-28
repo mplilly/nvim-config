@@ -4,16 +4,9 @@
   Requires: Neovim >= 0.12  (check with `nvim --version`)
 
   External tools to install yourself (no Mason here). On openSUSE Tumbleweed:
-    sudo zypper in lua-language-server ripgrep fd gcc git make stylua
+    lua-language-server ripgrep fd gcc git make stylua
     pipx install ruff pyright          # python: lint+format (ruff) and types (pyright)
-    rustup component add rust-analyzer # if you write Rust
-
-  First-launch notes:
-    * Wipe any stale plugins from a previous manager BEFORE first start:
-        rm -rf ~/.local/share/nvim/site/pack
-    * vim.pack writes ~/.config/nvim/nvim-pack-lock.json — COMMIT that file.
-    * Build hooks (treesitter parsers, fzf-native) run async on first install;
-      if telescope-fzf or a parser isn't ready, just restart once.
+    rustup component add rust-analyzer
 ============================================================================ ]]
 
 -- [[ Leader keys — must be set before plugins load ]]
@@ -21,40 +14,83 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 vim.g.have_nerd_font = true
 
+-- deal with 0.14 deprecations
+if vim.nonnil then
+  vim.F.if_nil = vim.nonnil
+end
+
 -- [[ Options ]]
+
+-- UI
 vim.opt.number = true
--- vim.opt.relativenumber = true
-vim.opt.mouse = "a"
+vim.opt.relativenumber = true
 vim.opt.showmode = false
-vim.schedule(function()
-  vim.opt.clipboard = "unnamedplus"
-end)
 vim.opt.breakindent = true
-vim.opt.undofile = true -- persistent undo, kept in stdpath("state")/undo
-vim.opt.swapfile = false
-vim.opt.backup = false
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+vim.opt.smoothscroll = true
 vim.opt.signcolumn = "yes"
-vim.opt.updatetime = 250
-vim.opt.timeoutlen = 300
-vim.opt.splitright = true
-vim.opt.splitbelow = true
 vim.opt.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 vim.opt.inccommand = "split"
 vim.opt.cursorline = true
-vim.opt.scrolloff = 10
-
--- Floating-window borders (0.11+): gives hover/signature/diagnostics a frame.
+vim.opt.scrolloff = 8
+vim.o.confirm = true
 vim.o.winborder = "rounded"
 
+-- Search
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.o.inccommand = "split"
+
+-- Behavior
+vim.opt.undofile = true
+vim.o.undolevels = 10000
+vim.opt.swapfile = false
+vim.opt.backup = false
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.updatetime = 250
+vim.opt.timeoutlen = 300
+vim.schedule(function()
+  vim.opt.clipboard = "unnamedplus"
+end)
+
 -- [[ Native completion (Neovim 0.12) ]]
--- This is the "no nvim-cmp" path. See the COMPLETION SWAP block near the LSP
--- section if you'd rather use blink.cmp or keep nvim-cmp.
 vim.o.autocomplete = true -- auto-show the insert-mode completion menu as you type
 vim.o.completeopt = "menu,menuone,noselect,fuzzy,popup"
 vim.o.pumheight = 10
+vim.o.pumborder = "rounded"
+
+-- Indentation
+vim.o.expandtab = true
+vim.o.tabstop = 2
+vim.o.shiftwidth = 2
+vim.o.softtabstop = 2
+local indent_overrides = {
+  python = 4,
+  rust = 4,
+  c = 4,
+  cpp = 4,
+}
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("indent override", { clear = true }),
+  pattern = vim.tbl_keys(indent_overrides),
+  callback = function(ev)
+    local width = indent_overrides[vim.bo[ev.buf].filetype]
+    vim.bo[ev.buf].tabstop = width
+    vim.bo[ev.buf].shiftwidth = width
+    vim.bo[ev.buf].softtabstop = width
+  end,
+})
+-- prose softwrap at word boundaries
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("prose-wrap", { clear = true }),
+  pattern = { "markdown", "text", "org" },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.showbreak = "⤷ "
+  end,
+})
 
 -- [[ Basic keymaps ]]
 -- Same namespace name Neovim 0.13 uses for multicursors; harmless on 0.12.
