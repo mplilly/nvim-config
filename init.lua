@@ -30,7 +30,9 @@ vim.schedule(function()
   vim.opt.clipboard = "unnamedplus"
 end)
 vim.opt.breakindent = true
-vim.opt.undofile = true
+vim.opt.undofile = true -- persistent undo, kept in stdpath("state")/undo
+vim.opt.swapfile = false
+vim.opt.backup = false
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.signcolumn = "yes"
@@ -55,6 +57,8 @@ vim.o.completeopt = "menu,menuone,noselect,fuzzy,popup"
 vim.o.pumheight = 10
 
 -- [[ Basic keymaps ]]
+-- Same namespace name Neovim 0.13 uses for multicursors; harmless on 0.12.
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
 vim.keymap.set("n", "<Esc>", function()
   vim.cmd('nohlsearch')
   vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
@@ -79,11 +83,17 @@ vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower win
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 -- [[ Basic autocommands ]]
-vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
-  desc = "Highlight when yanking and pasting text",
+-- 0.13 adds TextPutPost and vim.hl.hl_op(); 0.12 only highlights yanks.
+local has_put = vim.fn.exists("##TextPutPost") == 1
+vim.api.nvim_create_autocmd(has_put and { "TextYankPost", "TextPutPost" } or "TextYankPost", {
+  desc = "Highlight when yanking (and, on 0.13+, pasting) text",
   group = vim.api.nvim_create_augroup("highlight-yank-put", { clear = true }),
   callback = function()
-    vim.hl.hl_op()
+    if vim.hl.hl_op then
+      vim.hl.hl_op()
+    else
+      vim.hl.hl_op()
+    end
   end,
 })
 
@@ -105,6 +115,10 @@ vim.api.nvim_create_autocmd("PackChanged", {
       return
     end
     if spec.name == "nvim-treesitter" then
+      -- On first install the plugin isn't loaded yet, so :TSUpdate doesn't exist.
+      if not ev.data.active then
+        vim.cmd.packadd("nvim-treesitter")
+      end
       vim.cmd("TSUpdate")
     elseif spec.name == "telescope-fzf-native.nvim" then
       vim.system({ "make" }, { cwd = ev.data.path })
