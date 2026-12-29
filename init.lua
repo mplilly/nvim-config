@@ -185,6 +185,7 @@ vim.pack.add({
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/nvim-tree/nvim-web-devicons",
   "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/folke/lazydev.nvim",
 
   -- The candidates that are plugins (mini.nvim also provides mini.git)
   "https://github.com/echasnovski/mini.nvim",
@@ -196,6 +197,7 @@ vim.cmd.colorscheme("vague")
 
 require("gitsigns").setup()
 require("mini.git").setup()
+require("lazydev").setup()
 
 -- Same diagnostic icons as main; vim.diagnostic.status() uses them too.
 local sev = vim.diagnostic.severity
