@@ -1,73 +1,41 @@
 {
   "plugins": {
-    "Zenburn": {
-      "rev": "9d7988abf0d2654f837fcd288145afd5f316b70c",
-      "src": "https://github.com/jnurmine/Zenburn"
+    "fff": {
+      "rev": "a0ad633f6a2657752dab89b4819249a3115faaf6",
+      "src": "https://github.com/dmtrKovalenko/fff",
+      "version": "'v0.12.1'"
     },
-    "base16-nvim": {
-      "rev": "9c56a279357d39b8d2f07089d925ee9914572ba5",
-      "src": "https://github.com/RRethy/base16-nvim"
+    "fzf-lua": {
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+      "src": "https://github.com/ibhagwan/fzf-lua"
     },
-    "catppuccin": {
-      "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
-      "src": "https://github.com/catppuccin/nvim"
+    "kanagawa.nvim": {
+      "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
+      "src": "https://github.com/rebelot/kanagawa.nvim"
     },
-    "conform.nvim": {
-      "rev": "619363c30309d29ffa631e67c8183f2a72caa373",
-      "src": "https://github.com/stevearc/conform.nvim"
-    },
-    "gitsigns.nvim": {
-      "rev": "2038c666bd9d8a0b7349a0b6ee00dc83104b9ecf",
-      "src": "https://github.com/lewis6991/gitsigns.nvim"
-    },
-    "gruber-darker.nvim": {
-      "rev": "0514d905174b5c17cbb016fa23fbf95adf777015",
-      "src": "https://github.com/blazkowolf/gruber-darker.nvim"
-    },
-    "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
-      "src": "https://github.com/folke/lazydev.nvim"
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "mini.nvim": {
       "rev": "1599a473aa6f5290a5d740b1144846e6f0c3963d",
       "src": "https://github.com/echasnovski/mini.nvim"
     },
-    "my-nvim-config": {
-      "rev": "d92ce7f747637b732142778bdaa43abf4c25f971",
-      "src": "https://github.com/vimichael/my-nvim-config"
-    },
-    "nvim": {
-      "rev": "e068ab5f8261f23f6f71ffd8791ae40315b77b9c",
-      "src": "https://github.com/catppuccin/nvim"
-    },
     "nvim-lspconfig": {
       "rev": "3371bf298c1f56efc26771ee961f461176958fb5",
       "src": "https://github.com/neovim/nvim-lspconfig"
-    },
-    "nvim-treesitter": {
-      "rev": "cf12346a3414fa1b06af75c79faebe7f76df080a",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'master'"
     },
     "nvim-web-devicons": {
       "rev": "dfbfaa967a6f7ec50789bead7ef87e336c1fa63c",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
-    "org-bullets.nvim": {
-      "rev": "503fe053550879cc202086a40454e46a87c41ddb",
-      "src": "https://github.com/nvim-orgmode/org-bullets.nvim"
-    },
-    "org-modern.nvim": {
-      "rev": "c024900b7ee78a0274036025569b47001ef3e6aa",
-      "src": "https://github.com/danilshvalov/org-modern.nvim"
-    },
-    "orgmode": {
-      "rev": "4f99b3780950370e49d6ab88d041b2afe4da2566",
-      "src": "https://github.com/nvim-orgmode/orgmode"
-    },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "snacks.nvim": {
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
+      "src": "https://github.com/folke/snacks.nvim"
     },
     "telescope-fzf-native.nvim": {
       "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
@@ -81,25 +49,9 @@
       "rev": "427b576c16792edad01a92b89721d923c19ad60f",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
-    "todo-comments.nvim": {
-      "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
-      "src": "https://github.com/folke/todo-comments.nvim"
-    },
-    "tokyonight.nvim": {
-      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
-      "src": "https://github.com/folke/tokyonight.nvim"
-    },
     "vague.nvim": {
       "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
       "src": "https://github.com/vague-theme/vague.nvim"
-    },
-    "which-key.nvim": {
-      "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
-      "src": "https://github.com/folke/which-key.nvim"
-    },
-    "zenbones.nvim": {
-      "rev": "8304d8df9b823ff11e103afa62f38c39f534abe6",
-      "src": "https://github.com/zenbones-theme/zenbones.nvim"
     }
   }
 }
